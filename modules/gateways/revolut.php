@@ -271,5 +271,24 @@ function revolut_TransactionInformation(array $params = []): Information
     $fee = revolut_payment_fee($payment, $currencyCode);
     if ($fee) $info->setFee($fee, $currency);
     if (!empty($payment['created_at'])) $info->setCreated(Carbon::parse($payment['created_at']));
-    return $info->setAdditionalDatum('revolutOrderId', $map->order_id)->setAdditionalDatum('paymentMethod', $payment['payment_method']['type'] ?? 'unknown')->setAdditionalDatum('cardLastFour', $payment['payment_method']['card_last_four'] ?? '');
+    // Use keys WHMCS already has admin labels for ("Gateway Order", "Payment Instrument");
+    // unknown keys are shown as raw translation keys.
+    $info->setAdditionalDatum('gatewayOrder', $map->order_id);
+    $instrument = revolut_payment_instrument($payment['payment_method'] ?? []);
+    if ($instrument !== '') $info->setAdditionalDatum('paymentInstrument', $instrument);
+    return $info;
+}
+
+function revolut_payment_instrument(array $method): string
+{
+    $type = strtolower((string) ($method['type'] ?? ''));
+    if ($type === '') return '';
+    $lastFour = (string) ($method['card_last_four'] ?? $method['last_four'] ?? '');
+    $brand = (string) ($method['card_brand'] ?? $method['brand'] ?? '');
+    $names = ['card' => 'Card', 'revolut_pay' => 'Revolut Pay', 'revolut_pay_card' => 'Revolut Pay', 'revolut_pay_account' => 'Revolut Pay', 'apple_pay' => 'Apple Pay', 'google_pay' => 'Google Pay'];
+    $label = $names[$type] ?? ucwords(str_replace('_', ' ', $type));
+    if ($type === 'card' && $brand !== '') $label = ucwords(strtolower(str_replace('_', ' ', $brand)));
+    elseif ($type !== 'card' && $brand !== '') $label .= ' (' . ucwords(strtolower(str_replace('_', ' ', $brand))) . ')';
+    if (preg_match('/^\d{4}$/', $lastFour)) $label .= ' •••• ' . $lastFour;
+    return $label;
 }
