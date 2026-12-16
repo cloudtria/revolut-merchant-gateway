@@ -102,7 +102,11 @@ curl -sS -X POST "https://merchant.revolut.com/api/webhooks" \
       "ORDER_FAILED",
       "ORDER_CANCELLED",
       "ORDER_PAYMENT_DECLINED",
-      "ORDER_PAYMENT_FAILED"
+      "ORDER_PAYMENT_FAILED",
+      "DISPUTE_ACTION_REQUIRED",
+      "DISPUTE_UNDER_REVIEW",
+      "DISPUTE_WON",
+      "DISPUTE_LOST"
     ]
   }' | jq
 ```
