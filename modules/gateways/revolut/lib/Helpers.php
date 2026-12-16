@@ -2,7 +2,7 @@
 
 if (!defined('WHMCS')) die('This file cannot be accessed directly');
 
-const REVOLUT_GATEWAY_VERSION = '1.2.0';
+const REVOLUT_GATEWAY_VERSION = '1.2.1';
 
 use WHMCS\Database\Capsule;
 

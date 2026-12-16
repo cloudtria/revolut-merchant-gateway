@@ -2,7 +2,7 @@
 
 An open-source WHMCS payment gateway that accepts card payments through the Revolut Merchant API. WHMCS remains responsible for invoices, renewal dates, retries, upgrades, and recurring billing; Revolut securely stores the payment method and processes each charge.
 
-This is a community-maintained integration and is not an official Revolut or WHMCS product.
+Developed and maintained by [Cloudtria Limited](https://cloudtria.com). This is not an official Revolut or WHMCS product.
 
 ## Features
 

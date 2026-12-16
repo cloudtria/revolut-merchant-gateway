@@ -7,8 +7,16 @@
   "description": {
     "name": "Revolut Merchant Gateway",
     "tagline": "Accept tokenised card payments through the Revolut Merchant API.",
-    "long": "A community-maintained WHMCS gateway for secure remote card input, optional Revolut Pay and wallet payments, saved merchant payment methods, WHMCS-managed recurring charges, refunds, fee recording, transaction information, and signed webhook reconciliation.",
-    "features": ["PCI-conscious remote card input", "Optional Revolut Pay and Apple Pay / Google Pay", "Saved payment methods", "WHMCS-managed recurring capture", "Full and partial refunds", "Signed webhook reconciliation", "Configurable customer-facing references"]
+    "long": "A WHMCS gateway by Cloudtria Limited for secure remote card input, optional Revolut Pay and wallet payments, saved merchant payment methods, WHMCS-managed recurring charges, refunds, fee recording, transaction information, and signed webhook reconciliation.",
+    "features": [
+      "PCI-conscious remote card input",
+      "Optional Revolut Pay and Apple Pay / Google Pay",
+      "Saved payment methods",
+      "WHMCS-managed recurring capture",
+      "Full and partial refunds",
+      "Signed webhook reconciliation",
+      "Configurable customer-facing references"
+    ]
   },
   "logo": {
     "filename": "revolut-logo.png"
@@ -21,8 +29,8 @@
   },
   "authors": [
     {
-      "name": "Revolut Merchant Gateway Contributors",
-      "homepage": "https://github.com/cloudtria/revolut-merchant-gateway/graphs/contributors"
+      "name": "Cloudtria Limited",
+      "homepage": "https://cloudtria.com"
     }
   ]
 }
