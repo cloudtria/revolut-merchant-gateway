@@ -21,15 +21,15 @@ This is a community-maintained integration and is not an official Revolut or WHM
 
 ## Requirements
 
-- A supported WHMCS installation with Remote Input gateway support
-- PHP with cURL and JSON extensions
+- WHMCS 8.2 or later (tested with WHMCS 9.1 on PHP 8.3)
+- PHP 7.4 or later with the cURL and JSON extensions
 - A Revolut Business Merchant account
 - Revolut Merchant API secret key and webhook signing secret
 - HTTPS on the WHMCS installation
 
 ## Installation
 
-1. Copy the release package's `modules/gateways/` directory into the WHMCS installation's `modules/gateways/` directory, preserving its structure.
+1. Download `revolut-merchant-gateway-<version>.zip` from the [latest release](https://github.com/cloudtria/revolut-merchant-gateway/releases/latest) and copy its `modules/gateways/` directory into the WHMCS installation's `modules/gateways/` directory, preserving its structure.
 2. Confirm `modules/gateways/revolut/whmcs.json` and `modules/gateways/revolut/revolut-logo.png` were uploaded. WHMCS uses these for the enhanced Apps & Integrations listing.
 3. In WHMCS, open **Configuration → Apps & Integrations**, locate **Revolut Merchant Gateway**, and activate it.
 4. Configure the gateway fields described below.

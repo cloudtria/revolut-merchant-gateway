@@ -1,5 +1,7 @@
 <?php
 
+if (!defined('WHMCS')) die('This file cannot be accessed directly');
+
 final class RevolutToken
 {
     public static function encode($customerId, $paymentMethodId, $type = 'card')

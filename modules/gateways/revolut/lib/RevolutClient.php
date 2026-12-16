@@ -1,5 +1,7 @@
 <?php
 
+if (!defined('WHMCS')) die('This file cannot be accessed directly');
+
 final class RevolutClient
 {
     private $baseUrl;
@@ -49,6 +51,7 @@ final class RevolutClient
             CURLOPT_CUSTOMREQUEST => $method,
             CURLOPT_HTTPHEADER => $headers,
             CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_USERAGENT => 'whmcs-revolut-merchant-gateway/' . REVOLUT_GATEWAY_VERSION,
             CURLOPT_CONNECTTIMEOUT => 10,
             CURLOPT_TIMEOUT => 30,
         ]);

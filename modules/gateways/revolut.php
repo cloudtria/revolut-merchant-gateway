@@ -35,7 +35,7 @@ function revolut_config()
         'paymentDescriptionFormat' => ['FriendlyName' => 'Payment Description', 'Type' => 'text', 'Size' => '60', 'Default' => 'Invoice #{invoice_id}', 'Description' => 'Customer-visible Revolut payment description. Supports the same tokens as Payment Reference.'],
         'refundReferenceFormat' => ['FriendlyName' => 'Refund Reference', 'Type' => 'text', 'Size' => '60', 'Default' => 'Refund-{invoice_id}', 'Description' => 'Customer-visible Revolut refund reference. Supports the same tokens as Payment Reference.'],
         'refundDescriptionFormat' => ['FriendlyName' => 'Refund Description', 'Type' => 'text', 'Size' => '60', 'Default' => 'Refund for invoice #{invoice_id}', 'Description' => 'Customer-visible Revolut refund description. Supports the same tokens as Payment Reference.'],
-        'debug' => ['FriendlyName' => 'Debug Logging', 'Type' => 'yesno', 'Description' => 'Log non-sensitive Revolut responses while testing.'],
+        'debug' => ['FriendlyName' => 'Debug Logging', 'Type' => 'yesno', 'Description' => 'Log non-sensitive Revolut responses while testing. Module version ' . REVOLUT_GATEWAY_VERSION . '.'],
     ];
 }
 
